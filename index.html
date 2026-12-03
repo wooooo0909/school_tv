@@ -142,6 +142,7 @@ html.tvapp .tool-entry .kc{display:inline-block;}
 .ln-h.pri{color:var(--text);}
 .ln-h.pri .lk,.ln-h.on .lk{background:#2fd0b4;color:#05211d;}
 .ln-h.off{opacity:.22;}
+.ln-hint.nudge{-webkit-animation:lnShake .45s both;animation:lnShake .45s both;}
 .ln-h.pulse .lk{-webkit-animation:lnPulse 1.3s ease-in-out infinite;animation:lnPulse 1.3s ease-in-out infinite;}
 @-webkit-keyframes lnPulse{0%,100%{box-shadow:0 0 0 0 rgba(47,208,180,.55)}50%{box-shadow:0 0 0 12px rgba(47,208,180,0)}}
 @keyframes lnPulse{0%,100%{box-shadow:0 0 0 0 rgba(47,208,180,.55)}50%{box-shadow:0 0 0 12px rgba(47,208,180,0)}}
@@ -230,6 +231,43 @@ html.tvapp .tool-entry .kc{display:inline-block;}
 .ln-wrong span{margin:8px;padding:12px 22px;border-radius:16px;background:var(--redbg);color:var(--red);font-size:30px;font-weight:800;-webkit-animation:lnIn .4s both;animation:lnIn .4s both;}
 /* 헷갈리는 성어 */
 .ln-cmp{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;}
+/* 떠올리기 */
+.ln-menu.two .ln-head b{font-size:72px;}
+.ln-menu.two .ln-rng{margin-top:30px;}
+.ln-menu.two .ln-modes{margin-top:30px;}
+.ln-menu.two .ln-md{padding:26px 28px 24px;}
+.ln-menu.two .ln-md .lk{margin-bottom:16px;}
+.ln-rcl{margin-top:30px;font-size:24px;font-weight:700;color:var(--dim);-webkit-animation:lnIn .5s .3s both;animation:lnIn .5s .3s both;}
+.ln-modes.rc{margin-top:14px;}
+.ln-md.rcm{display:flex;align-items:center;padding:20px 24px;background:rgba(47,208,180,.10);}
+.ln-md.rcm .lk{flex:none;margin:0 18px 0 0;}
+.ln-md.rcm b{font-size:30px;}
+.ln-md.rcm small{margin-top:4px;font-size:20px;}
+.ln-md.rcm:nth-child(1){-webkit-animation-delay:.36s;animation-delay:.36s;}
+.ln-md.rcm:nth-child(2){-webkit-animation-delay:.4s;animation-delay:.4s;}
+.ln-md.rcm:nth-child(3){-webkit-animation-delay:.44s;animation-delay:.44s;}
+.ln-md.rcm:nth-child(4){-webkit-animation-delay:.48s;animation-delay:.48s;}
+.rc-q{text-align:center;align-items:center;}
+.rc-q .ln-pr{max-width:1500px;}
+.rc-q .ln-pr.ex{font-size:42px;}
+.rc-q .ln-pr.mean{font-size:52px;}
+.rc-q.show .ln-pr u{color:var(--accent);}
+.rc-think{width:440px;height:8px;margin:34px auto 0;border-radius:4px;background:var(--surface2);overflow:hidden;-webkit-transition:opacity .3s;transition:opacity .3s;}
+.rc-think i{display:block;height:100%;width:0;background:#2fd0b4;}
+.rc-q.show .rc-think{opacity:0;}
+.rc-ans{margin-top:-8px;min-height:250px;opacity:0;-webkit-transform:translateY(26px);transform:translateY(26px);-webkit-transition:opacity .35s,-webkit-transform .5s cubic-bezier(.2,.8,.2,1);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1);}
+.rc-q.show .rc-ans{opacity:1;-webkit-transform:none;transform:none;}
+.rc-ans .t{font-size:84px;font-weight:800;letter-spacing:-3px;line-height:1.1;color:var(--accent);}
+.rc-ans .h{margin-left:20px;font-size:40px;letter-spacing:6px;color:var(--dim);font-weight:600;}
+.rc-ans .m{margin-top:10px;font-size:38px;font-weight:800;line-height:1.4;color:var(--text);word-break:keep-all;}
+.rc-ans .l{margin-top:10px;font-size:24px;color:var(--dim);font-weight:600;word-break:keep-all;}
+.rc-ans .x{margin-top:16px;font-size:28px;line-height:1.5;color:var(--sub);word-break:keep-all;}
+.rc-ans .x u{text-decoration:none;color:var(--accent);font-weight:800;}
+.rc-ans .src{margin-left:12px;font-size:20px;color:var(--dim);}
+.rc-k{margin-top:16px;}
+.rc-k em{font-style:normal;font-size:22px;color:var(--dim);font-weight:700;margin-right:10px;}
+.rc-k span{display:inline-block;margin:4px 6px;padding:6px 16px;border-radius:12px;background:var(--surface2);font-size:26px;font-weight:700;color:var(--text);}
+.rc-tag{display:inline-block;margin-right:14px;padding:3px 12px;border-radius:9px;background:var(--surface2);font-size:20px;color:var(--sub);}
 .ln-cg{display:flex;margin:0 -12px;}
 .ln-cg div{flex:1;min-width:0;margin:0 12px;padding:34px 30px;border-radius:28px;background:var(--surface2);text-align:left;}
 .ln-cg b{display:block;font-size:60px;font-weight:800;letter-spacing:-2px;color:var(--text);white-space:nowrap;}
@@ -1833,8 +1871,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       steps: ['리모컨 파란 D 버튼 → 노래방 (가사 나오는 영상)', '방향 버튼으로 제목을 쓰고 숫자는 숫자 버튼 · ▶ 로 검색', '▲▼로 곡 고르고 가운데 버튼 예약 · ▶▶ 다음 곡'], act: 'karaoke' },
     { id: 'game', from: '2026-11-09', to: '2026-12-04', title: '성어 도전 — 혼자 하는 한자성어 게임',
       steps: ['[C] 노란 버튼 → 학번 뒤 두 자리 → 숫자 4', '먼저 떠올리고 1~4로 골라 [OK] · 연속 정답이면 점수 업', '틀린 성어는 다음 판에 다시 · 79칸 지도를 채워 보세요'], act: 'learn' },
-    { id: 'learn', from: '2026-11-08', to: '2026-12-04', title: '한자성어 2차, TV로 같이 공부해요',
-      steps: ['리모컨 [C] 노란 버튼 → 학번 뒤 두 자리 입력 (내 진도 따로 저장)', '카드 넘기기 · 퀴즈 · 헷갈리는 성어 중 골라 [OK]', '[OK]만 계속 누르면 뜻 보기 → 다음 카드'], act: 'learn' },
+    { id: 'learn', from: '2026-11-08', to: '2026-12-04', title: '한자성어 2차 — 용례 빈칸·뜻으로 떠올리기',
+      steps: ['리모컨 [C] 노란 버튼 → 학번 뒤 두 자리 입력 (내 진도 따로 저장)', '5 빈칸 → 성어 · 6 뜻 → 성어 · 7 성어 → 뜻 · 8 섞어서', '먼저 떠올리고 [OK]로 정답 → ◀ 몰랐다 · ▶ 알았다'], act: 'learn' },
     { id: 'remote', from: '2026-11-05', to: '2026-11-22', title: '수업 도구를 리모컨으로',
       steps: ['[OK] 가운데 버튼 → 수업 도구', '방향 버튼으로 고르고 [OK] (숫자 1·5 → 15분 타이머)', '[채널] 도구 바꾸기 · [복귀] 닫기'], act: 'tools' }
   ];
@@ -2457,7 +2495,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function lnTabs() {
     var h = '', S = lnSets();
-    for (var i = 0; i < S.length; i++) h += '<button class="tl-tab' + (S[i].id === LN.set ? ' on' : '') + '" data-set="' + esc(S[i].id) + '">' + esc(S[i].title) + (S[i].until ? '<small>' + (+S[i].until.slice(5, 7)) + '월 ' + (+S[i].until.slice(8)) + '일 시험</small>' : '') + '</button>';
+    for (var i = 0; i < S.length; i++) h += '<button class="tl-tab' + (S[i].id === LN.set ? ' on' : '') + '" data-set="' + esc(S[i].id) + '">' + esc(S[i].title) + (S[i].test || S[i].until ? '<small>' + (+(S[i].test || S[i].until).slice(5, 7)) + '월 ' + (+(S[i].test || S[i].until).slice(8)) + '일 시험</small>' : '') + '</button>';
     var box = $('lnTabs'); if (box && box.innerHTML !== h) box.innerHTML = h;
   }
   function lnEnter() {
@@ -2522,6 +2560,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     else if (LN.view === 'card') h = lnCardHtml(anim);
     else if (LN.view === 'quiz') h = lnQuizHtml(anim);
     else if (LN.view === 'cmp') h = lnCmpHtml(anim);
+    else if (LN.view === 'rc' && LN.rc) h = rcHtml(anim);
     else h = lnMenuHtml();
     box.innerHTML = h;
     if (TOOL.open && TOOL.pane === 'learn' && TOOL.kf && !TOOL.kf.classList.contains('tl-tab')) tlFocus(null);
@@ -2602,7 +2641,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   window.sgClose = sgClose;
   /* 메뉴 */
   function lnMenuHtml() {
-    var D = LN.data, dd = lnDday(), h = '<div class="ln-menu"><div class="ln-head">' + lnUserTag() + '<b>' + esc(D.title) + '</b><span>' + esc(D.sub) + (dd ? '<em>' + dd + '</em>' : '') + (LN.user ? ' · 익힌 성어 ' + lnGot() + '/' + D.items.length : '') + '</span></div>';
+    var D = LN.data, dd = lnDday(), h = '<div class="ln-menu two"><div class="ln-head">' + lnUserTag() + '<b>' + esc(D.title) + '</b><span>' + esc(D.sub) + (dd ? '<em>' + dd + '</em>' : '') + (LN.user ? ' · 익힌 성어 ' + lnGot() + '/' + D.items.length : '') + '</span></div>';
     h += '<div class="ln-rng"><button class="ln-ra" data-ln="rstep:-1">' + LK.l + '</button><div class="ln-seg" id="lnSeg">';
     for (var r in LN_RNG) h += '<button class="ln-sg' + (LN.rng === r ? ' on' : '') + '" data-ln="rng:' + r + '" data-r="' + r + '">' + LN_RNG[r] + '</button>';
     h += '</div><button class="ln-ra" data-ln="rstep:1">' + LK.r + '</button></div>';
@@ -2610,8 +2649,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<button class="ln-md" data-ln="go:card"><span class="lk n">1</span><b>카드</b><small>보고 뜻 떠올리기</small></button>' +
       '<button class="ln-md" data-ln="go:quiz"><span class="lk n">2</span><b>퀴즈</b><small>10문제 · 4지선다</small></button>' +
       '<button class="ln-md" data-ln="go:cmp"><span class="lk n">3</span><b>헷갈리는 성어</b><small>나란히 놓고 차이 보기</small></button>' +
-      '<button class="ln-md gmc" data-ln="go:game"><span class="lk n">4</span><b>성어 도전</b><small>혼자 하는 게임</small></button></div></div>';
-    return h + lnHint([['rstep:1', lk('l') + lk('r', '범위')], ['go:card', lk('1') + lk('2') + lk('3') + lk('4', '시작')], ['logout', lk('stop', LN.user ? '학번 바꾸기' : '로그인')]]);
+      '<button class="ln-md gmc" data-ln="go:game"><span class="lk n">4</span><b>성어 도전</b><small>혼자 하는 게임</small></button></div>' +
+      '<div class="ln-rcl">떠올리기 — 가린 채 떠올리고 스스로 채점</div><div class="ln-modes rc">' +
+      '<button class="ln-md rcm" data-ln="rc:ex"><span class="lk n">5</span><span><b>빈칸 → 성어</b><small>용례 문장 보고</small></span></button>' +
+      '<button class="ln-md rcm" data-ln="rc:m2t"><span class="lk n">6</span><span><b>뜻 → 성어</b><small>뜻 보고 떠올리기</small></span></button>' +
+      '<button class="ln-md rcm" data-ln="rc:t2m"><span class="lk n">7</span><span><b>성어 → 뜻</b><small>핵심어로 채점</small></span></button>' +
+      '<button class="ln-md rcm" data-ln="rc:mix"><span class="lk n">8</span><span><b>섞어서</b><small>세 가지 번갈아</small></span></button></div></div>';
+    return h + lnHint([['rstep:1', lk('l') + lk('r', '범위')], ['go:card', lk('1') + '<em>~</em>' + lk('8', '시작')], ['logout', lk('stop', LN.user ? '학번 바꾸기' : '로그인')]]);
   }
   function lnSetRng(r) {
     LN.rng = r;
@@ -2730,6 +2774,75 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     else lnCmpGo(1);
   }
   function lnCmpGo(d) { var n = LN.data.pairs.length; LN.ci = (LN.ci + d + n) % n; LN.cshow = false; lnRender(d < 0 ? 'in-l' : 'in-r'); }
+
+  /* ── 떠올리기 (메뉴 5~8) : 가린 채 떠올리고 → 가운데로 정답 → ◀ 몰랐다 · ▶ 알았다 (스스로 채점)
+     5 용례 빈칸 → 성어 · 6 뜻 → 성어 · 7 성어 → 뜻 · 8 섞어서. 한 번에 12개, 몰랐던 것은 네 장 뒤에 다시 나온다.
+     용례는 learn/hanja2x.json (성어마다 약 20개, 학급 시트 용례가 맨 앞) — 그 성어의 용례를 다 보기 전에는 같은 것이 다시 나오지 않는다 */
+  var RC_N = 12, RC_ASK = { ex: '빈칸에 들어갈 성어는?', m2t: '이 뜻의 성어는?', t2m: '이 성어의 뜻은?' },
+    RC_NAME = { ex: '용례 빈칸 → 성어', m2t: '뜻 → 성어', t2m: '성어 → 뜻', mix: '섞어서' };
+  function rcPtr(v) { var k = 'hjXp_' + LN.set + lnSuf(); if (v) { gmLS(k, JSON.stringify(v)); return v; } try { return JSON.parse(gmLS(k) || '{}') || {}; } catch (e) { return {}; } }
+  function rcExList(d) { var X = LN.data.X, a = X && X[d.n]; if (a && a.length) return a; return d.e && !d.eb ? [[d.e]] : []; }
+  function rcNextEx(d) {           // 이 성어의 다음 용례 (돌아가며)
+    var a = rcExList(d); if (!a.length) return null;
+    var P = rcPtr(), p = +P[d.n] || 0, x = a[p % a.length]; P[d.n] = (p + 1) % a.length; rcPtr(P); return x;
+  }
+  function rcCard(d, dir) {
+    var t = dir;
+    if (dir === 'mix') { var ts = ['m2t', 't2m']; if (rcExList(d).length) ts.push('ex', 'ex'); t = ts[Math.floor(Math.random() * ts.length)]; }
+    if (t === 'ex' && !rcExList(d).length) t = 'm2t';
+    return { d: d, t: t, x: rcNextEx(d) };
+  }
+  function rcStart(dir, pool) {
+    lnStopAuto();
+    var xf = LN.data.xfile || (LN.set + 'x.json');
+    if (!LN.data.X && !LN.data.xTried) { var D = LN.data; D.xTried = true; lnGet(xf, function (j) { D.X = j.x || null; setTimeout(function () { if (LN.data === D && LN.view !== 'login') rcStart(dir, pool); }, 0); }); return; }
+    var B = lnBoxes(), src = lnShuffle(pool || lnItems(LN.rng));
+    src.sort(function (a, b) { return (B[a.n] || 0) - (B[b.n] || 0); });   // 아직 덜 익힌 성어부터
+    src = src.slice(0, RC_N);
+    LN.rc = { dir: dir, q: [], i: 0, show: false, first: {}, right: 0, n: src.length, wrong: [] };
+    for (var i = 0; i < src.length; i++) LN.rc.q.push(rcCard(src[i], dir));
+    LN.view = 'rc'; rcDraw('in');
+  }
+  function rcDraw(anim) { lnRender(anim); var e = $('rcThink'); if (e && LN.rc && !LN.rc.show) runBar(e, 8); }
+  function rcBlank(s, term) { return esc(s).split(esc(term)).join('<u>' + esc(term) + '</u>'); }
+  function rcHtml(anim) {
+    var R = LN.rc;
+    if (R.i >= R.q.length) {
+      var w = '';
+      for (var k = 0; k < R.wrong.length; k++) w += '<span style="-webkit-animation-delay:' + (0.5 + k * 0.07) + 's;animation-delay:' + (0.5 + k * 0.07) + 's">' + esc(R.wrong[k].t) + '</span>';
+      return '<div class="ln-bar">' + lnProg(1, 1) + '<span>' + RC_NAME[R.dir] + '</span></div><div class="ln-res in"><div class="ln-score"><b>' + R.right + '</b><small>/ ' + R.n + '</small></div>' +
+        '<div class="ln-rt">' + (R.wrong.length ? '처음에 못 떠올린 성어 — 다음 묶음에 먼저 나옵니다' : '모두 바로 떠올렸습니다') + '</div><div class="ln-wrong">' + w + '</div></div>' +
+        lnHint([['rcagain', lk('ok', '다음 ' + RC_N + '개'), 'pri']].concat(R.wrong.length ? [['rcwrong', lk('0', '몰랐던 것만 다시')]] : []).concat([['menu', lk('복귀', '메뉴')]]));
+    }
+    var c = R.q[R.i], d = c.d, x = c.x, h = '<div class="ln-bar">' + lnProg(R.i, R.q.length) + '<span>' + (R.i + 1) + ' / ' + R.q.length + ' · ' + RC_NAME[R.dir] + '</span></div>';
+    h += '<div class="ln-q rc-q ' + (anim || 'in') + (R.show ? ' show' : '') + '" id="rcQ"><div class="ln-ask">' + (R.dir === 'mix' ? '<span class="rc-tag">' + RC_NAME[c.t] + '</span>' : '') + RC_ASK[c.t] + '</div>';
+    if (c.t === 'ex') h += '<div class="ln-pr ex">' + rcBlank(x[0], d.t) + '</div>';
+    else if (c.t === 'm2t') h += '<div class="ln-pr mean">' + esc(d.m) + '</div>';
+    else h += '<div class="ln-pr big">' + esc(d.t) + '</div>';
+    h += '<div class="rc-think"><i id="rcThink"></i></div><div class="rc-ans">';
+    var xl = function (y) { return y ? '<div class="x">' + lnHl(y[0], d.t) + (y[1] ? '<span class="src">— ' + esc(y[1]) + '</span>' : '') + '</div>' : ''; };
+    var keys = function () { if (!d.k || !d.k.length) return ''; var o = '<div class="rc-k"><em>핵심어</em>'; for (var i = 0; i < d.k.length; i++) o += '<span>' + esc(d.k[i]) + '</span>'; return o + '</div>'; };
+    if (c.t === 'ex') h += '<div class="t">' + esc(d.t) + '<span class="h">' + esc(d.h) + '</span></div><div class="m">' + esc(d.m) + '</div>' + (x[1] ? '<div class="l">— ' + esc(x[1]) + '</div>' : '');
+    else if (c.t === 'm2t') h += '<div class="t">' + esc(d.t) + '<span class="h">' + esc(d.h) + '</span></div>' + (d.l ? '<div class="l">' + esc(d.l) + '</div>' : '') + xl(x);
+    else h += '<div class="m">' + esc(d.m) + '</div>' + keys() + '<div class="l">' + esc(d.h) + (d.l ? ' · ' + esc(d.l) : '') + '</div>';
+    h += '</div></div>';
+    return h + (R.show ? lnHint([['rcno', lk('l', '몰랐다')], ['rcyes', lk('r', '알았다'), 'pri']]) : lnHint([['rcshow', lk('ok', '정답 보기'), 'pri']]));
+  }
+  function rcShow() {
+    var R = LN.rc, q = $('rcQ'); if (!R || R.show || R.i >= R.q.length) return;
+    R.show = true; if (q) q.classList.add('show');
+    var hb = document.querySelector('#lnBox .ln-hint'); if (hb) hb.outerHTML = lnHint([['rcno', lk('l', '몰랐다')], ['rcyes', lk('r', '알았다'), 'pri pulse']]);
+    tlHelpRender();
+  }
+  function rcGrade(ok) {
+    var R = LN.rc; if (!R || !R.show || R.i >= R.q.length) return;
+    var c = R.q[R.i], n = c.d.n, B = lnBoxes();
+    if (!R.first[n]) { R.first[n] = ok ? 1 : 2; if (ok) R.right++; else R.wrong.push(c.d); }
+    B[n] = ok ? Math.min(3, (B[n] || 0) + 1) : 0; lnSaveBoxes(B);   // 카드·퀴즈와 같은 개인 진도
+    if (!ok) R.q.splice(Math.min(R.q.length, R.i + 4), 0, rcCard(c.d, c.t));   // 몰랐던 것은 네 장 뒤에 (같은 방향, 다른 용례)
+    if (ok) sndDo(function (t) { SX.gmBell(t, 783.99, 0.1, 0.8); });
+    R.i++; R.show = false; rcDraw('in-r');
+  }
   function lnGo(v) {
     lnStopAuto();
     if (v === 'card') { LN.list = LN.shuf ? lnShuffle(lnItems(LN.rng)) : lnItems(LN.rng); LN.i = 0; LN.show = false; }
@@ -2759,6 +2872,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     else if (c === 'qnext') { var q = LN.qz.items[LN.qz.i]; if (q && q.pick >= 0) { LN.qz.i++; lnRender('in-r'); if (LN.qz.i >= LN.qz.items.length) lnScoreUp(); } }
     else if (c === 'qagain') lnQuizStart();
     else if (c === 'qwrong') lnQuizStart(LN.qz.wrong);
+    else if (c === 'rc') rcStart(v);
+    else if (c === 'rcshow') rcShow();
+    else if (c === 'rcyes') rcGrade(true);
+    else if (c === 'rcno') rcGrade(false);
+    else if (c === 'rcagain') rcStart(LN.rc.dir);
+    else if (c === 'rcwrong') rcStart(LN.rc.dir, LN.rc.wrong);
     else if (c === 'cflip') lnCmpFlip();
     else if (c === 'cprev') lnCmpGo(-1);
     else if (c === 'cnext') lnCmpGo(1);
@@ -2777,6 +2896,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (v === 'menu') {
       if (L || R) lnStepRng(L ? -1 : 1);
       else if (k === 49) lnGo('card'); else if (k === 50) lnGo('quiz'); else if (k === 51) lnGo('cmp'); else if (k === 52) gmStart();
+      else if (k >= 53 && k <= 56) rcStart(['ex', 'm2t', 't2m', 'mix'][k - 53]);
       else if (k === RK.OK) lnGo('card');
       else if (k === RK.STOP) { lnLogout(); lnRender('in'); }
       else return k === RK.U || k === RK.D;
@@ -2799,6 +2919,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (k >= 49 && k <= 52) lnAnswer(k - 49);
       else if (k === RK.OK || k === RK.FF || R || k === RK.PLAY) lnAct('qnext');
       else return k === RK.L || k === RK.U || k === RK.D;
+      return true;
+    }
+    if (v === 'rc') {
+      var Rc = LN.rc;
+      if (!Rc) { lnGo('menu'); return true; }
+      if (Rc.i >= Rc.q.length) { if (k === RK.OK) lnAct('rcagain'); else if (k === 48 && Rc.wrong.length) lnAct('rcwrong'); else return k >= 37 && k <= 40; return true; }
+      if (!Rc.show) { if (k === RK.OK) rcShow(); else return k >= 37 && k <= 40; return true; }
+      if (L || k === 49) rcGrade(false);
+      else if (R || k === 50) rcGrade(true);
+      else if (k === RK.OK) { var pb = document.querySelector('#lnBox .ln-hint'); if (pb) { pb.classList.remove('nudge'); void pb.offsetWidth; pb.classList.add('nudge'); } }
+      else return k === RK.U || k === RK.D;
       return true;
     }
     if (v === 'cmp') {
@@ -3667,7 +3798,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var under = function (m) { var c = { lit: [], under: m, pts: null }; for (var q in m) c.lit.push(q); return c; };
     if (p === 'learn') {
       var dp = L[2];                     // 방향 버튼 설명을 학습 화면용으로
-      if (LN.view === 'menu') { dp.t = '좌우: 범위 바꾸기'; dp.s = ''; L.push({ lit: ['n1', 'n2', 'n3'], pts: [[343, 167], [418, 167]], y: 167, t: '1 카드 · 2 퀴즈', s: '3 헷갈리는 성어' }); }
+      if (LN.view === 'menu') { dp.t = '좌우: 범위 바꾸기'; dp.s = ''; L.push({ lit: ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8'], pts: [[343, 167], [418, 167]], y: 167, t: '1 카드 · 2 퀴즈 · 3 비교', s: '4 게임 · 5~8 떠올리기' }); }
+      else if (LN.view === 'rc') { dp.t = LN.rc && LN.rc.show ? '◀ 몰랐다 · ▶ 알았다' : '가운데: 정답 보기'; dp.s = LN.rc && LN.rc.show ? '스스로 채점' : '먼저 떠올려 보기'; }
       else if (LN.view === 'card') { dp.t = '가운데: 뜻 보기 → 다음'; dp.s = '좌우: 이전 · 다음'; L.push({ lit: ['n0'], pts: [[233, 405], [418, 405]], y: 405, t: '0: 섞기' }, under({ play: '자동', pause: '멈춤' })); }
       else if (LN.view === 'quiz') { dp.t = '가운데: 다음 문제'; dp.s = ''; L.push({ lit: ['n1', 'n2', 'n3', 'n4'], pts: [[343, 167], [418, 167]], y: 167, t: '숫자: 답 고르기', s: '1 ~ 4' }); }
       else if (LN.view === 'cmp') { dp.t = '가운데: 차이 보기 → 다음'; dp.s = '좌우: 이전 · 다음'; }
